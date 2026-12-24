@@ -34,6 +34,9 @@ sources:
     location: "https://hexagonmath.org/abs/2612.06902"
     note: "Companion manuscript (v2) whose algebraic and combinatorial theorems are formally verified by this standalone Lean 4 package."
 related_formalizations:
+  - id: "https://prove2.me/theorems/f28cec0d-e1da-516d-98e4-20caa3cfcffa"
+    relationship: other
+    note: "Prove2.me v2 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public) mirroring the upgraded general-dimension Sp_{2g}(F_2) shear-collapse, commuting partial-Hadamard, and Kummer duality/syzygy theorems."
   - id: "https://prove2.me/theorems/b5306148-8ff9-5b17-a0d7-621fd0f077bc"
     relationship: other
     note: "Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
