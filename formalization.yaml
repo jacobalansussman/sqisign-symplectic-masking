@@ -26,6 +26,13 @@ sources:
     relationship: background
     location: "2D and 4D level-2 theta-coordinate doubling and isogeny evaluation"
     note: "Motivates the symplectic masking analysis in dimensions g = 2 and g = 4."
+  - title: "Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Zero-Multiplication Sp_{2g}(F_2) Shields"
+    authors: ["Jacob Sussman"]
+    id: "hexagon:2612.06902v1"
+    type: paper
+    relationship: formalizes
+    location: "https://hexagonmath.org/abs/2612.06902"
+    note: "Companion manuscript formally verified by this standalone Lean 4 package."
 related_formalizations: []
 status:
   scope: >-
