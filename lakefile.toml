@@ -17,7 +17,4 @@ name = "SQIsignMasking"
 name = "Challenge"
 
 [[lean_lib]]
-name = "Statement"
-
-[[lean_lib]]
 name = "Compare"

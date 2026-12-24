@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
 """
-Bridge 29 (Real-World Advance #2): 4D SQIsignHD Optimal Zero-Multiplication Sp_8(F_2) Masking
-=============================================================================================
-Extends our 2D SQIsign2D Molien+S4 collapse & zero-mult masking (Bridge 10) to 4-dimensional
-abelian varieties (g = 4, 16 level-2 theta coordinates, Sp_8(F_2)) — the exact engine inside
-modern NIST Round 2/3 SQIsignHD / 4D theta-isogeny signing!
+4D SQIsignHD Diagonal Sp_8(F_2) Collapse & Multiplication-Free Partial-Hadamard Operators
+=========================================================================================
+Extends the 2D SQIsign2D diagonal-collapse and partial-Hadamard analysis to 4-dimensional
+abelian varieties (g = 4, 16 level-2 theta coordinates, Sp_8(F_2)):
 
-  Part H1 — Exact 64x Diagonal Collapse in 4D (1,024 -> 16) & Sign-Blind Vulnerability:
-    Enumerates ALL 2^10 = 1,024 symmetric 4x4 matrices B in Sym_4(F_2) acting as diagonal
+  Part H1 — Exact 64x Diagonal Collapse in 4D (1,024 -> 16):
+    Enumerates all 2^10 = 1,024 symmetric 4x4 matrices B in Sym_4(F_2) acting as diagonal
     elements of Sp_8(F_2) on 16 theta coords, verifying exact 64x collapse down to 16 patterns
-    on squared theta coordinates (theta_a^2), and proving static/diagonal masking leaves 4D
-    theta invariants completely exposed!
-  Part H2 — Exact 4D Zero-Multiplication Partial-Hadamard Group <H_0, H_1, H_2, H_3> (16 frames):
+    on squared theta coordinates (theta_a^2).
+  Part H2 — 4D Multiplication-Free Partial-Hadamard Group <H_0, H_1, H_2, H_3> (16 frames):
     Implements all four 16x16 multiplication-free single-axis partial Hadamards H_0..H_3 plus
     full 16-point Walsh-Hadamard H_16 = H_0 H_1 H_2 H_3:
       * Verifies H_k^2 = 2*I_16 and H_16^2 = 16*I_16 over F_1009,
-      * Verifies pairwise commutativity H_j H_k = H_k H_j -> exact 16-element zero-mult group,
-      * Verifies 4D union-variety monomial saturation: K=4 fails (C(9,5)=126 < 128),
-        K=5 escapes (C(10,5)=252 > 128), and the 16-frame zero-mult group hits C(21,5) = 20,349 >> 128!
-  Part H3 — Exact 4D Constant-Time Operation Cost Model (0 extra fp2_mul!):
-    Verifies a single per-doubling random partial-Hadamard frame switch H_k adds ZERO fp2_mul
-    and only 16 fp2_add/sub (~11% overhead vs. unmasked 4D theta doubling!).
+      * Verifies pairwise commutativity H_j H_k = H_k H_j -> 16-element commuting subgroup,
+      * Checks 4D union-variety monomial counts: K=4 gives C(9,5)=126 < 128,
+        K=5 gives C(10,5)=252 > 128, and K=16 gives C(21,5) = 20,349 >> 128 (count only).
+  Part H3 — Analytical 4D Add-Equivalent Operation-Cost Estimates (0 extra fp2_mul):
+    Computes analytical add-equivalent cost ratios (+16 adds ~ 4.2%, +32 adds ~ 8.3%
+    relative to a 384-unit add-equivalent 4D doubling model; analytical estimates only).
 
 Python 3.9+ stdlib only, deterministic seeds, assertions enabled.
 """
@@ -65,7 +63,7 @@ def full_hadamard_16(vec):
 
 def main():
     print("=" * 88)
-    print("BRIDGE 29: 4D SQIsignHD OPTIMAL ZERO-MULTIPLICATION Sp_8(F_2) MASKING AUDIT")
+    print("4D SQIsignHD DIAGONAL Sp_8(F_2) COLLAPSE & PARTIAL-HADAMARD AUDIT")
     print("=" * 88)
     rng = random.Random(20262901)
 
@@ -115,10 +113,10 @@ def main():
     c4 = math.comb(4 + 5, 5)
     c5 = math.comb(5 + 5, 5)
     c16 = math.comb(16 + 5, 5)
-    print(f"    4D union-variety dim (m=6): K=4 -> {c4} (<128 BROKEN!) | K=5 -> {c5} (>128 SAFE!) | K=16 -> {c16:,} (>>128!)")
+    print(f"    4D union-variety dim (m=6): K=4 -> {c4} (<128) | K=5 -> {c5} (>128, count only) | K=16 -> {c16:,} (>>128, count only)")
     assert c4 == 126 < 128 < c5 == 252 and c16 == 20349
 
-    # Verify 4D diagonal-invariant quartic break vs per-call H_k defense on random 4D points:
+    # Verify 4D diagonal-invariant quartic preservation vs per-call H_k mixing on random 4D points:
     # A fixed-frame 4D quartic relation I(t) = sum_a c_a t_a^4 = 0 is 100% invariant under ALL
     # 1,024 diagonal Sp_8(F_2) frames (since (i^(a^T B a))^4 = 1 and (+/-1)^4 = 1)!
     # Under per-call zero-mult H_k switching, t_a +/- t_b mixes coordinates and shatters I(t) = 0!
@@ -160,11 +158,11 @@ def main():
     base_cost = 32 * 10 + 64
     sw1_pct = 100.0 * 16 / base_cost
     sw2_pct = 100.0 * 32 / base_cost
-    print(f"\n  [PART H3] 4D SQIsignHD Constant-Time Masking Overhead (0 extra fp2_mul!):")
-    print(f"    1-axis H_k switch: +16 fp2_add (+{sw1_pct:.1f}%) | 2-axis H_a H_b switch: +32 fp2_add (+{sw2_pct:.1f}%)!")
+    print(f"\n  [PART H3] 4D Analytical Add-Equivalent Cost Estimates (0 extra fp2_mul):")
+    print(f"    1-axis H_k switch: +16 fp2_add (+{sw1_pct:.1f}% est.) | 2-axis H_a H_b switch: +32 fp2_add (+{sw2_pct:.1f}% est.)")
     assert sw1_pct < 6.0 and sw2_pct < 10.0
 
-    print("\nALL BRIDGE 29 4D SQIsignHD MASKING ASSERTIONS PASSED!")
+    print("\nALL 4D SQIsignHD PARTIAL-HADAMARD ASSERTIONS PASSED!")
 
 if __name__ == "__main__":
     main()

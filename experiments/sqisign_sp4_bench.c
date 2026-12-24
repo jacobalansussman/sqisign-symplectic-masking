@@ -7,11 +7,11 @@
  * 4x64-bit Montgomery limbs matching SQIsign NIST-I prime width).
  *
  * Benchmarks 5 concrete modes & verifies exact projective equivalence:
- *   Mode 0: K = 1   Unmasked baseline theta_DBL_iter (broken in 5-9 pts)
+ *   Mode 0: K = 1   Unmasked baseline theta_DBL_iter (broken in 4-10 pts)
  *   Mode 1: K = 2   {I_4, H_4} per-step switch       (broken in 14 / 45 pts)
- *   Mode 2: K = 8   Diagonal <D_1,D_2,D_3>           (broken in 84 pts via Molien collapse!)
- *   Mode 3: K = 6   Non-abelian mult-free {I,H4,Hx,Hy,D1*H4,D2*H4} + signs (UNION-SAFE: 210 / 1036)
- *   Mode 4: K = 15  Full 15-coset mult-free Sp_4(F_2) orbit + signs        (UNION-SAFE: 3876)
+ *   Mode 2: K = 8   Diagonal <D_1,D_2,D_3>           (broken in 68 pts via Molien + S_4 collapse)
+ *   Mode 3: K = 6   Non-abelian mult-free {I,H4,Hx,Hy,D1*H4,D2*H4} + signs (dim 195 / 1036 > 128; count only)
+ *   Mode 4: K = 15  Full 15-coset mult-free Sp_4(F_2) orbit + signs        (dim 3876 > 128; count only)
  */
 
 #include <stdint.h>
@@ -427,11 +427,11 @@ int main(void) {
 
     const int ITERS = 4000; /* 4000 x 128 = 512,000 theta doublings per mode */
     const char *names[5] = {
-        "Mode 0: K=1  Unmasked baseline (BROKEN: 5-9 pts)",
+        "Mode 0: K=1  Unmasked baseline (BROKEN: 4-10 pts)",
         "Mode 1: K=2  {I4, H4}          (BROKEN: 14/45 pts)",
         "Mode 2: K=8  Diag <D1,D2,D3>   (BROKEN: 68 pts Molien+S4)",
-        "Mode 3: K=6  Non-ab mult-free  (SAFE: 195 / 1036)",
-        "Mode 4: K=15 Full Sp4 coset    (SAFE: 3876)"
+        "Mode 3: K=6  Non-ab mult-free  (Dim >128: 195 / 1036)",
+        "Mode 4: K=15 Full Sp4 coset    (Dim >128: 3876)"
     };
 
     theta_pt_t ref_out, out;

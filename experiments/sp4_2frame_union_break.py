@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """
-Bridge 7 — Breaking Per-Call 2-Frame {I_4, H_4} SQIsign2D Kummer Masking via
-Degree-8 Union-Variety Linearization & Exact K-Frame Sp_4(F_2) Defense Threshold
-================================================================================
-Applying `RESEARCH-GOAL.md`'s bidirectional rule ("preserve alternatives, test the
-whole configuration, close L <= C* <= U") directly to our own Front 2 defense:
-
-In Front 2 (`KummerSymplecticDefense.lean`), we proved that switching randomly per call
-between {I_4, H_4} ⊂ Sp_4(F_2) breaks the *degree-4* single-surface blind solver.
-HERE WE BREAK THAT 2-FRAME DEFENSE COMPLETELY:
+Breaking Per-Call 2-Frame {I_4, H_4} SQIsign2D Kummer Masking via
+Degree-8/16 Union-Variety Linearization & K-Frame Sp_4(F_2) Monomial Thresholds
+===============================================================================
+While switching randomly per call between {I_4, H_4} ⊂ Sp_4(F_2) breaks the
+*degree-4* single-surface blind solver (`KummerSymplecticDefense.lean`), the
+2-frame orbit still collapses via union-variety linearization:
 
   1. DEGREE-8 UNION VARIETY (15-DIMENSIONAL INVARIANT LINEARIZATION):
      Every point P emitted by a per-call {I_4, H_4}-masked theta_DBL_iter loop lies on
@@ -24,23 +21,23 @@ HERE WE BREAK THAT 2-FRAME DEFENSE COMPLETELY:
         rank-2 quadratic factor step recovers BOTH (F,G,H,E) AND (F',G',H',E') EXACTLY!
 
   2. FULL SIGN-BLIND + SCALE-BLIND + V_4-BLIND + PER-CALL {I_4, H_4} BREAK:
-     Even when the defender combines per-call {I_4, H_4} WITH random projective scaling,
+     Even when combining per-call {I_4, H_4} WITH random projective scaling,
      random sign flips (±1)^4, AND random V_4 swaps on every single point:
      Squaring (A1*A2 + 4*E1*E2*P4^2)^2 - (2*E2*A1 + 2*E1*A2)^2 * P4^2 = 0 eliminates
-     ALL signs, scales, and V_4 swaps inside a fixed space of ONLY <= 55 independent
-     even-degree monomials (still < HALF of the 128 points in a single theta_DBL_iter
+     ALL signs, scales, and V_4 swaps inside a fixed space of 46 independent
+     even-degree monomials (< HALF of the 128 points in a single theta_DBL_iter
      loop of SQIsign/the-sqisign)!
 
-  3. QUANTITATIVE K-FRAME DEFENSE THRESHOLD:
+  3. QUANTITATIVE K-FRAME MONOMIAL THRESHOLD:
      For K distinct Sp_4(F_2) Kummer frames randomized per call, the degree-4K union
      variety lies in C(K+4, 4) V_4-invariant monomials (without sign flips):
-       K=1: 5  (10 sign-blind)    -> BROKEN in 10 pts
-       K=2: 15 (<=55 sign-blind)  -> BROKEN in 14 / 55 pts (< 128 in 1 theta_DBL_iter!)
-       K=3: 35                    -> BROKEN in 34 pts
-       K=4: 70                    -> BROKEN in 69 pts
-       K=5: 126                   -> STILL BROKEN in 125 pts (< 128!)
-       K>=6: >= 210 (> 128)       -> First threshold exceeding a 128-pt doubling loop!
-       Full Sp_4(F_2) orbit (K=15): C(19,4) = 3,876 >> 128 (genuinely defended!).
+       K=1: 5  (11 sign-blind)   -> BROKEN in 4-10 pts
+       K=2: 15 (46 sign-blind)   -> BROKEN in 14 / 45 pts (< 128 in 1 theta_DBL_iter!)
+       K=3: 35                   -> BROKEN in 34 pts
+       K=4: 70                   -> BROKEN in 69 pts
+       K=5: 126                  -> STILL BROKEN in 125 pts (< 128!)
+       K>=6: >= 210 (> 128)      -> First threshold exceeding a 128-pt doubling loop (count only)
+       K=15 orbit: C(19,4) = 3,876 >> 128 (ambient monomial count only).
 """
 
 import math
@@ -266,7 +263,7 @@ def main():
     p = 1009
     rng = random.Random(20261222)
     print("=" * 80)
-    print("BRIDGE 7: Breaking Per-Call 2-Frame {I_4, H_4} SQIsign2D Masking (Union Variety)")
+    print("Breaking Per-Call 2-Frame {I_4, H_4} SQIsign2D Masking (Union Variety)")
     print("=" * 80)
 
     # ---- Test 1: Break Per-Call {I_4, H_4} + Scaling + V_4 Swaps in ONLY 14 Points! ----
@@ -330,15 +327,15 @@ def main():
               f"(nontrivial surface annihilators = {non_triv} >= 1 -> 2-FRAME SIGN-BLIND BROKEN!)")
         assert non_triv >= 1
 
-    # ---- Test 3: Exact K-Frame Quantitative Defense Threshold Table ----
-    print("\n[3] Quantitative K-Frame Sp_4(F_2) Defense Threshold vs. 128-Point theta_DBL_iter Loop")
+    # ---- Test 3: Exact K-Frame Quantitative Monomial Threshold Table ----
+    print("\n[3] Quantitative K-Frame Sp_4(F_2) Monomial Threshold vs. 128-Point theta_DBL_iter Loop")
     for K in [1, 2, 3, 4, 5, 6, 10, 15]:
         dim_v4 = math.comb(K + 4, 4)
-        status = "BROKEN (< 128 pts!)" if dim_v4 - 1 < 128 else "DEFENDED (> 128 pts)"
+        status = "BROKEN (< 128 pts)" if dim_v4 - 1 < 128 else "Dim > 128 (count only)"
         print(f"  K = {K:2d} distinct Sp_4(F_2) frames -> degree-{4*K:2d} union dim = C({K+4:2d},4) = {dim_v4:4d} -> {status}")
     assert math.comb(5 + 4, 4) - 1 < 128 and math.comb(6 + 4, 4) - 1 > 128
 
-    print("\nALL BRIDGE 7 (UNION-VARIETY 2-FRAME BREAK & K-FRAME THRESHOLD) ASSERTIONS PASSED!")
+    print("\nALL UNION-VARIETY 2-FRAME BREAK & K-FRAME THRESHOLD ASSERTIONS PASSED!")
 
 if __name__ == "__main__":
     main()

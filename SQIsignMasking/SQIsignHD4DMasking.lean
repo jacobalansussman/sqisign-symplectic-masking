@@ -8,27 +8,27 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Bridge 29 (Real-World Advance #2): 4D `SQIsignHD` Optimal Zero-Multiplication `Sp_8(F_2)` Masking
+# 4D `SQIsignHD` Diagonal `Sp_8(F_2)` Collapse, Partial-Hadamard Operators, and Analytical Cost Estimates
 
-Formalizes the exact algebraic laws behind `bridge29_sqisignhd_4d_sp8_masking.py`:
+Formalizes the 4D specialization (`g = 4`) of the symplectic diagonal collapse, partial-Hadamard
+operator identities, monomial-space counts, and analytical add-equivalent cost arithmetic:
 
-1. **Exact `64×` Diagonal `Sp_8(F_2)` Collapse in 4D (`sp8_diag_order_1024_collapses_to_16`):**
-   In dimension `g = 4` (16 level-2 theta coordinates), the diagonal symplectic group `Sym_4(F_2)`
-   has `2^10 = 1,024` matrices, which collapse by `2^6 = 64×` down to ONLY `16` distinct sign
-   patterns on squared theta coordinates `θ_a²`!
-2. **Exact 4D Multiplication-Free Partial-Hadamard Involutions (`partial_hadamard_4d_involutions`):**
+1. **4D Diagonal `Sp_8(F_2)` Cardinality Collapse (`sp8_diag_order_1024_collapses_to_16`):**
+   In dimension `g = 4`, `2^(4·5/2) = 1,024 = 16 * 64` (a `64×` collapse onto `2^4 = 16`
+   squared-theta sign patterns).
+2. **4D Multiplication-Free Partial-Hadamard Involutions (`partial_hadamard_4d_involutions`):**
    Each of the four single-axis butterfly operators `H_0, H_1, H_2, H_3` on `16` coordinates
-   (using `0` field multiplications and only `16` adds/subs!) satisfies `H_k² = 2 · I_16` over ANY
-   commutative ring `R`.
+   satisfies `H_k² = 2 · I_16` over any commutative ring `R`.
 3. **Commutativity & Full 16-Point Walsh–Hadamard Involution (`partial_hadamard_4d_commute_and_h16`):**
-   All six pairs `H_j, H_k` commute pairwise (generating a 16-element zero-multiplication abelian
-   masking group `⟨H_0, H_1, H_2, H_3⟩`), and `H_16 = H_3 ∘ H_2 ∘ H_1 ∘ H_0` satisfies `H_16² = 16 · I_16`.
-4. **4D `K`-Frame Union-Variety Monomial Thresholds (`sqisignhd_4d_kframe_union_thresholds`):**
-   For `m = 6` invariant generators across `128` doublings: `K = 4` fails (`C(9, 5) = 126 < 128`),
-   `K = 5` escapes (`C(10, 5) = 252 > 128`), and our 16-frame zero-mult group reaches `20,349 ≫ 128`!
-5. **Zero-Multiplication Constant-Time Overhead Bounds (`sqisignhd_4d_zero_mult_overhead_bound`):**
-   1-axis switching (`+16 fp2_add`, `0 fp2_mul`) costs `< 5%` (`+4.2%`), and 2-axis switching
-   (`+32 fp2_add`, `0 fp2_mul`) costs `< 9%` (`+8.3%`) relative to a 4D theta doubling (`384` units).
+   All six pairs `H_j, H_k` commute pointwise over any commutative ring `R`, and
+   `H_16 = H_3 ∘ H_2 ∘ H_1 ∘ H_0` satisfies `H_16² = 16 · I_16`.
+4. **4D `K`-Frame Union-Variety Monomial Counts (`sqisignhd_4d_kframe_union_thresholds`):**
+   For `m = 6` invariant generators against `N = 128`: `C(9, 5) = 126 < 128 < 252 = C(10, 5)`,
+   and `C(21, 5) = 20,349`.
+5. **Analytical Add-Equivalent Cost Ratios (`sqisignhd_4d_zero_mult_overhead_bound`):**
+   Under an analytical `384`-unit add-equivalent operation model (`32 * 10 + 64 = 384`),
+   1-axis switching (`+16` adds, `0` muls) is `< 5%` (`+4.2%`) and 2-axis switching
+   (`+32` adds, `0` muls) is `< 9%` (`+8.3%`).
 -/
 
 namespace PQCATG.SQIsignHD4DMasking
@@ -60,7 +60,7 @@ def h3 {R : Type*} [Ring R] (v : Coord4D → R) : Coord4D → R
 def h16 {R : Type*} [Ring R] (v : Coord4D → R) : Coord4D → R :=
   h3 (h2 (h1 (h0 v)))
 
-/-- **Theorem 29.1 (Exact `64×` Diagonal `Sp_8(F_2)` Collapse in 4D: `1,024 → 16`):**
+/-- **4D Diagonal `Sp_8(F_2)` Cardinality Factorization (`1,024 = 16 * 64`):**
 In dimension `g = 4`, `|Sym_4(F_2)| = 2^(4·5/2) = 1,024` collapses by the exact kernel factor
 `2^(4·3/2) = 64` down to only `2^4 = 16` distinct squared-theta sign patterns. -/
 theorem sp8_diag_order_1024_collapses_to_16 :
@@ -70,7 +70,7 @@ theorem sp8_diag_order_1024_collapses_to_16 :
     1024 = 16 * 64 := by
   decide
 
-/-- **Theorem 29.2 (Exact 4D Partial-Hadamard Involutions `H_k² = 2 · I_16`):**
+/-- **4D Partial-Hadamard Involutions (`H_k² = 2 · I_16`):**
 Over ANY commutative ring `R`, all four single-axis multiplication-free butterflies `H_0, H_1, H_2, H_3`
 are exact projective involutions with scalar factor `2`. -/
 theorem partial_hadamard_4d_involutions
@@ -86,9 +86,9 @@ theorem partial_hadamard_4d_involutions
   · cases c <;> simp [h2] <;> ring
   · cases d <;> simp [h3] <;> ring
 
-/-- **Theorem 29.3 (Exact Pairwise Commutativity & Full 16-Point Involution `H_16² = 16 · I_16`):**
-All six pairs `(H_j, H_k)` commute pointwise over ANY commutative ring `R` (forming the 16-element
-zero-multiplication masking group `⟨H_0, H_1, H_2, H_3⟩`), and `H_16² = 16 · I_16`. -/
+/-- **4D Pairwise Commutativity & Full 16-Point Involution (`H_16² = 16 · I_16`):**
+All six pairs `(H_j, H_k)` commute pointwise over any commutative ring `R`, and
+`H_16² = 16 · I_16`. -/
 theorem partial_hadamard_4d_commute_and_h16
     {R : Type*} [CommRing R] (v : Coord4D → R) :
     (∀ p, h0 (h1 v) p = h1 (h0 v) p) ∧
@@ -130,9 +130,9 @@ theorem partial_hadamard_4d_commute_and_h16
   rw [e03, e02, e01, i0, e13, e12, i1, e23, i2, i3]
   ring
 
-/-- **Theorem 29.4 (4D `SQIsignHD` Union-Variety Monomial Thresholds):**
-For `m = 6` invariant generators across `128` doublings: `K = 4` frames fail (`C(9, 5) = 126 < 128`),
-`K = 5` frames escape (`C(10, 5) = 252 > 128`), and our 16-frame zero-mult group reaches `20,349`. -/
+/-- **4D `SQIsignHD` Union-Variety Monomial Counts:**
+For `m = 6` invariant generators against `N = 128`: `C(9, 5) = 126 < 128 < 252 = C(10, 5)`,
+and `C(21, 5) = 20,349`. -/
 theorem sqisignhd_4d_kframe_union_thresholds :
     Nat.choose 9 5 = 126 ∧
     126 < 128 ∧
@@ -141,10 +141,10 @@ theorem sqisignhd_4d_kframe_union_thresholds :
     Nat.choose 21 5 = 20349 := by
   decide
 
-/-- **Theorem 29.5 (Zero-Multiplication 4D Constant-Time Overhead Bounds):**
-Relative to a 4D theta doubling (`32 * 10 + 64 = 384` add-equivalent units), 1-axis `H_k` switching
-(`+16` adds, `0` muls) adds `< 5%` (`+4.2%`), and 2-axis `H_a H_b` switching (`+32` adds, `0` muls)
-adds `< 9%` (`+8.3%`). -/
+/-- **Analytical Add-Equivalent Cost Arithmetic in 4D:**
+Under the analytical `32 * 10 + 64 = 384` add-equivalent unit model, 1-axis `H_k` switching
+(`+16` adds, `0` muls) is `< 5%` (`+4.2%`), and 2-axis `H_a H_b` switching (`+32` adds, `0` muls)
+is `< 9%` (`+8.3%`). -/
 theorem sqisignhd_4d_zero_mult_overhead_bound :
     32 * 10 + 64 = 384 ∧
     16 * 100 < 5 * 384 ∧

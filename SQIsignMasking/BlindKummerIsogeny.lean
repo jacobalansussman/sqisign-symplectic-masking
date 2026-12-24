@@ -11,24 +11,22 @@ public import Mathlib.Tactic.Ring
 /-!
 # Blind Genus-2 Kummer `(2,2)`-Isogeny Dual Theta-Null Recovery (`BlindKummerIsogeny`)
 
-Formalizes the exact algebraic core of our Target 1A offensive recovery on genus-2 Kummer
-surfaces `K = J(C)/{±1} ⊂ ℙ³` in level-2 Riemann theta coordinates:
+Formalizes the algebraic identities underlying blind genus-2 Kummer-surface recovery on
+`K = J(C)/{±1} ⊂ ℙ³` in level-2 Riemann theta coordinates:
 
 1. **`kummer_blind_v4_sign_scale_invariant`**:
-   The squared Kummer residual `(S₄(x) - F P₁(x) - G P₂(x) - H P₃(x))² - 4 E² Q(x)` is
-   homogeneous of degree 8 and **100% invariant** under EVERY projective rescaling `λ ∈ Kˣ`,
-   EVERY coordinate sign mask `s ∈ {±1}⁴`, and EVERY 2-torsion Klein four-group permutation
-   `π ∈ V₄ = {id, (01)(23), (02)(13), (03)(12)}`. Hence 10 blind Kummer points uniquely
-   determine `(F, G, H, E²)` by pure linear algebra.
+   The squared Kummer residual `(P₀(x) - F P₁(x) - G P₂(x) - H P₃(x))² - 4 E² Q(x)` is
+   homogeneous of degree 8 and invariant under every projective rescaling `λ ∈ Kˣ`,
+   every coordinate sign mask `s ∈ {±1}⁴`, and every 2-torsion Klein four-group permutation
+   `π ∈ V₄ = {id, (01)(23), (02)(13), (03)(12)}`.
 2. **`kummer_hadamard_duality_exact`**:
-   For ANY theta-null squares `(s₀, s₁, s₂, s₃)` and Hadamard dual theta-nulls
-   `(A, B, C, D) = H₄(s₀, s₁, s₂, s₃)` (which define the `(2,2)`-isogeny step),
+   For any theta-null squares `(s₀, s₁, s₂, s₃)` and Hadamard dual theta-nulls
+   `(A, B, C, D) = H₄(s₀, s₁, s₂, s₃)` defining the `(2,2)`-isogeny step,
    `F = 2(AC + BD)/(AC - BD)`, `G = 2(AB + CD)/(AB - CD)`, `H = 2(AD + BC)/(AD - BC)`.
 3. **`blind_kummer_recovers_dual_theta_null_sq`**:
-   Exact `O(1)` closed-form inversion recovering `(A²/D², B²/D², C²/D²)` directly from
-   the blind Kummer invariants `(F, G, H)` with zero search and zero Gröbner basis!
+   Closed-form `O(1)` inversion recovering `(A²/D², B²/D², C²/D²)` directly from `(F, G, H)`.
 4. **`gaudry_kummer_E_dual_identity`**:
-   Exact polynomial identity linking `E` to `a₀a₁a₂a₃ · ABCD` (`ratio_E = 1`).
+   Exact homogeneous degree-8 ring identity linking `E` to `s₀ s₁ s₂ s₃ · A B C D`.
 -/
 
 namespace PQCATG.BlindKummerIsogeny

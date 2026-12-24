@@ -1,28 +1,27 @@
-"""Bridge 10 Experiment: Molien-Collapse Break of 8-Frame Diagonal Sp_4(F_2) Masking
-& Real Compiled C Benchmark of Multiplication-Free K=6 / K=15 SQIsign2D Countermeasures.
+"""Molien-Collapse Break of 8-Frame Diagonal Sp_4(F_2) Masking
+& Compiled C99 Timing Benchmark of Multiplication-Free K=6 / K=15 SQIsign2D Frame Sets.
 
-Proves and experimentally verifies TWO sharp results for SQIsign2D implementations:
+Experimentally verifies two results for SQIsign2D implementations:
 
-  1. SUBGROUP-SYMMETRY (MOLIEN) COLLAPSE OF 8-FRAME DIAGONAL Sp_4(F_2) MASKING:
+  1. SUBGROUP-SYMMETRY (MOLIEN) + S_4 COLLAPSE OF 8-FRAME DIAGONAL Sp_4(F_2) MASKING:
      Naively, the 8-frame diagonal Sp_4(F_2) subgroup <D_1, D_2, D_3>
-     (D_1 = diag(1,1,i,i), D_2 = diag(1,i,1,i), D_3 = diag(1,1,1,-1)) looks safe
-     since K = 8 > 6 and C(8+4, 4) = 495 >> 128.
+     (D_1 = diag(1,1,i,i), D_2 = diag(1,i,1,i), D_3 = diag(1,1,1,-1)) has ambient
+     dimension C(8+4, 4) = 495 >> 128 since K = 8 > 6.
      HOWEVER, <D_1, D_2, D_3> acts on (P_0, P_1, P_2, P_3, P_4) as the abelian
      sign-flip group V_4 x Z_2! Therefore the degree-8 union polynomial
        U_{diag,8}(P) = prod_{j=0}^3 (A_j(P)^2 - E^2 P_4^2)
-     collapses from 495 monomials by 5.8x down to EXACTLY:
-       C(8, 4) + C(6, 2) = 70 + 15 = 85 < 128 monomials!
-     We execute the ACTUAL end-to-end 84-point attack over F_{p^2} (with random
-     diagonal frames, random signs (+-1)^4, projective scaling, and V_4 swaps)
-     and recover EXACT (F^2, G^2, H^2, E^2) and (F, G, H, E) in 3/3 trials!
+     collapses from 495 monomials by 5.8x down to C(8, 4) + C(6, 2) = 85, and modding
+     out the 16 degree-8 multiples of the universal P^3 syzygy S_4 reduces the basis
+     to 69 monomials (< 128). We execute the end-to-end 68-point attack over F_{p^2}
+     and recover exact (F^2, G^2, H^2, E^2) and FGH in 3/3 trials.
 
-  2. MULTIPLICATION-FREE NON-ABELIAN K=6 AND K=15 DEFENSE + REAL C BENCHMARK:
+  2. MULTIPLICATION-FREE NON-ABELIAN K=6 AND K=15 FRAME SETS + C99 TIMING BENCHMARK:
      The 6 non-abelian multiplication-free frames {I_4, H_4, H_x, H_y, D_1*H_4, D_2*H_4}
-     have ZERO subgroup collapse (saturating 210/210 degree-6 monomials and 1036/1036
-     sign-blind degree-12 monomials, 8.1x above the 128-point theta_DBL_iter budget!).
+     have Hilbert quotient dimension 195 > 128 modulo S_4 (and 1,036 even-P_4 degree-12
+     monomials; algebraic dimension counts only, not a side-channel security proof).
      We compile and run `sqisign_sp4_bench.c` (`clang -O3` on 256-bit 4x64-bit
-     Montgomery F_{p^2} arithmetic, 256,000 theta doublings per mode), verifying exact
-     projective output equivalence and measuring actual wall-clock overhead!
+     Montgomery F_{p^2} arithmetic, 512,000 theta doublings per mode), verifying exact
+     projective output equivalence and measuring wall-clock execution-time overhead.
 """
 
 import os
@@ -397,11 +396,11 @@ def run_c_benchmark():
 
 def main():
     print("=" * 78)
-    print("BRIDGE 10: DIAGONAL Sp_4(F_2) MOLIEN-COLLAPSE BREAK & SQIsign C BENCHMARK")
+    print("DIAGONAL Sp_4(F_2) MOLIEN-COLLAPSE BREAK & SQIsign C99 TIMING BENCHMARK")
     print("=" * 78)
     run_molien_68pt_break()
     run_c_benchmark()
-    print("\nALL BRIDGE 10 ASSERTIONS & REAL C BENCHMARKS PASSED!")
+    print("\nALL MOLIEN-COLLAPSE ASSERTIONS & C99 TIMING BENCHMARKS PASSED!")
 
 
 if __name__ == "__main__":

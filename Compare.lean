@@ -8,8 +8,8 @@ public import SQIsignMasking
 #print axioms SQIsignMasking.blind_kummer_recovers_dual_theta_null_sq
 #print axioms SQIsignMasking.gaudry_kummer_E_dual_identity
 #print axioms SQIsignMasking.universal_p3_kummer_syzygy_S4_inline
-#print axioms SQIsignMasking.diag_sp4_double_collapse_69_lt_128
-#print axioms SQIsignMasking.sp8_diag_order_1024_collapses_to_16
-#print axioms SQIsignMasking.sqisignhd_4d_kframe_union_thresholds
+#print axioms SQIsignMasking.symplectic_shear_iff_symmetric
+#print axioms SQIsignMasking.symplectic_shear_diag_collapse
+#print axioms SQIsignMasking.partial_hadamard_involution_commute
 
 end

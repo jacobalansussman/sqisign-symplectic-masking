@@ -8,23 +8,22 @@ public import SQIsignMasking.BlindKummerIsogeny
 @[expose] public section
 
 /-!
-# SQIsign2D / FESTA Kummer Symplectic `Sp₄(F₂)` Frame-Covariance & Defense (`KummerSymplecticDefense`)
+# Genus-2 Kummer Linear Hadamard Frame Covariance (`KummerSymplecticDefense`)
 
-Formalizes the Front 2 side-channel & masking audit separating broken vs. effective
-blinding of level-2 theta / Kummer coordinates (relevant to SQIsign Round 2's `RandomizedProduct`):
+Formalizes the algebraic Hadamard frame-covariance and single-surface quartic separation
+identities for level-2 theta / Kummer coordinates in `SQIsign2D` and `FESTA`:
 
 1. **`hadamard4_involution_scale`**: Linear Hadamard `H₄ ∈ Sp₄(F₂)` satisfies `H₄(H₄(P)) = 4 • P`.
-2. **`hadamard4_kummer_frame_covariance`**: Exact 5×5 invariant transformation: for ANY Kummer
+2. **`hadamard4_kummer_frame_covariance`**: Exact 5×5 invariant transformation: for any Kummer
    quartic `K(F, G, H, E)` with `C₀ = 4 + 2 E - 2 (F + G + H) ≠ 0`, linear Hadamard `H₄` maps
    every point `P ∈ K(F, G, H, E)` identically onto `K(F', G', H', E')`, with exact scaling
-     `kummerPoly F' G' H' E' (H₄ P) = (256 / C₀) * kummerPoly F G H E P`!
-   Hence a *static* symplectic transform `H₄` reused across queries merely moves all points onto
-   the fixed dual-frame surface `K(F', G', H', E')`, which remains `O(1)`-recoverable by Target 1A.
+     `kummerPoly F' G' H' E' (H₄ P) = (256 / C₀) * kummerPoly F G H E P`.
+   Hence a static transform `H₄` reused across queries moves all points onto the single fixed
+   dual-frame surface `K(F', G', H', E')`.
 3. **`hadamard4_consts_involution`**: Applying the dual-frame formula twice recovers `(F, G, H, E)`
-   identically (with `C₀ · C₀' = 256`), so recovering the static dual frame recovers the original secret!
-4. **`per_call_symplectic_breaks_fixed_quartic`**: Whenever `(F, G, H) ≠ (F', G', H')`, fresh
-   **per-call** symplectic frame switching (`RandomizedProduct` refreshed per evaluation) destroys
-   the single-surface blind quartic kernel!
+   identically (with `C₀ · C₀' = 256`).
+4. **`per_call_symplectic_breaks_fixed_quartic`**: Whenever a separating point lies on a second
+   Kummer frame `K₂`, the single-surface squared quartic residual of `K₁` does not vanish on it.
 -/
 
 namespace PQCATG.KummerSymplecticDefense
@@ -133,11 +132,10 @@ theorem hadamard4_consts_involution (F G H E : K)
     rw [hC0'_eq]; simp only [F', G', H', E', hadamardF, hadamardG, hadamardH, hadamardE]
     field_simp [h2, hC0, h2C0, h256]; unfold hadamardC0; ring
 
-/-- **Theorem 4 (Per-Call Symplectic Frame Randomization Defense Theorem):**
-Whenever an implementation switches freshly per call between distinct Kummer frames
-`K₁ = K(F₁, G₁, H₁, E₁)` and `K₂ = K(F₂, G₂, H₂, E₂)` (e.g. `{I₄, H₄} ⊂ Sp₄(F₂)` in SQIsign2D
-`RandomizedProduct`), any single fixed-surface blind quartic `(F₀, G₀, H₀, E₀²)` matching `K₁`
-fails on separating points of `K₂` — destroying the 10-variable blind linearization kernel! -/
+/-- **Single-Surface Quartic Separation:**
+For any point `(x, y, z, t)` on a second Kummer frame `K₂ = K(F₂, G₂, H₂, E₂)` satisfying the
+non-degeneracy condition `hsep`, the single-surface squared quartic residual matching `K₁` is
+nonzero. -/
 theorem per_call_symplectic_breaks_fixed_quartic
     (F₁ G₁ H₁ E₁ F₂ G₂ H₂ E₂ F₀ G₀ H₀ E0sq : K)
     (hmatch1 : F₀ = F₁ ∧ G₀ = G₁ ∧ H₀ = H₁ ∧ E0sq = E₁ ^ 2)

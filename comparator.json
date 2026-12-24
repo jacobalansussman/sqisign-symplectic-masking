@@ -6,9 +6,9 @@
     "SQIsignMasking.blind_kummer_recovers_dual_theta_null_sq",
     "SQIsignMasking.gaudry_kummer_E_dual_identity",
     "SQIsignMasking.universal_p3_kummer_syzygy_S4_inline",
-    "SQIsignMasking.diag_sp4_double_collapse_69_lt_128",
-    "SQIsignMasking.sp8_diag_order_1024_collapses_to_16",
-    "SQIsignMasking.sqisignhd_4d_kframe_union_thresholds"
+    "SQIsignMasking.symplectic_shear_iff_symmetric",
+    "SQIsignMasking.symplectic_shear_diag_collapse",
+    "SQIsignMasking.partial_hadamard_involution_commute"
   ],
   "permitted_axioms": [
     "propext",

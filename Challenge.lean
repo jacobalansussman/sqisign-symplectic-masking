@@ -2,19 +2,37 @@ module
 
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.Basic
-public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.Pi
 
 /-!
-# Palomar Challenge — Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Zero-Multiplication Sp_{2g}(F_2) Shields
+# Palomar Challenge — Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Multiplication-Free Sp_{2g}(F_2) Partial-Hadamard Transformations
 
-Standalone headline theorem statements with zero custom definitions in their types.
+Standalone headline theorem statements for the Palomar Comparator interface.
 The `sorry` proofs belong exclusively to this challenge interface file.
 -/
 
 @[expose] public section
 
+open scoped Matrix
+
 namespace SQIsignMasking
 
+/-- Standard symplectic form `J = [[0, I_g], [I_g, 0]]` over `ZMod 2` on `Fin g ⊕ Fin g`. -/
+def symplecticForm (g : ℕ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) (ZMod 2) :=
+  Matrix.fromBlocks 0 1 1 0
+
+/-- Upper-triangular unipotent shear `[[I_g, S], [0, I_g]]` over `ZMod 2` on `Fin g ⊕ Fin g`. -/
+def symplecticShear (g : ℕ) (S : Matrix (Fin g) (Fin g) (ZMod 2)) :
+    Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) (ZMod 2) :=
+  Matrix.fromBlocks 1 S 0 1
+
+/-- Single-axis multiplication-free partial Hadamard operator on `2^g` coordinates over `R`. -/
+def partialHadamard {g : ℕ} {R : Type*} [CommRing R] (k : Fin g)
+    (v : (Fin g → Bool) → R) (x : Fin g → Bool) : R :=
+  if x k then v (Function.update x k false) - v (Function.update x k true)
+  else v (Function.update x k false) + v (Function.update x k true)
 
 theorem kummer_hadamard_duality_exact {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     (s0 s1 s2 s3 : K)
@@ -71,27 +89,25 @@ theorem universal_p3_kummer_syzygy_S4_inline {R : Type*} [CommRing R] (x y z t :
       + P0 ^ 2 * P4 ^ 2 = 0 := by
   sorry
 
-theorem diag_sp4_double_collapse_69_lt_128 :
-    Nat.choose 12 4 = 495 ∧
-    Nat.choose 8 4 + Nat.choose 6 2 = 85 ∧
-    Nat.choose 6 4 + 1 = 16 ∧
-    (Nat.choose 8 4 + Nat.choose 6 2) - (Nat.choose 6 4 + 1) = 69 ∧
-    68 < 69 ∧ 69 < 128 ∧ 128 < Nat.choose 12 4 := by
+theorem symplectic_shear_iff_symmetric (g : ℕ) (S : Matrix (Fin g) (Fin g) (ZMod 2)) :
+    (symplecticShear g S)ᵀ * symplecticForm g * symplecticShear g S = symplecticForm g ↔
+    Sᵀ = S := by
   sorry
 
-theorem sp8_diag_order_1024_collapses_to_16 :
-    2 ^ (4 * 5 / 2) = 1024 ∧
-    2 ^ 4 = 16 ∧
-    2 ^ (4 * 3 / 2) = 64 ∧
-    1024 = 16 * 64 := by
+theorem symplectic_shear_diag_collapse (g : ℕ) :
+    Fintype.card {S : Matrix (Fin g) (Fin g) (ZMod 2) // Sᵀ = S} = 2 ^ (g * (g + 1) / 2) ∧
+    Fintype.card {S : Matrix (Fin g) (Fin g) (ZMod 2) // Sᵀ = S ∧ S.diag = 0} =
+      2 ^ (g * (g - 1) / 2) ∧
+    Fintype.card {S : Matrix (Fin g) (Fin g) (ZMod 2) // Sᵀ = S} =
+      Fintype.card (Fin g → ZMod 2) *
+        Fintype.card {S : Matrix (Fin g) (Fin g) (ZMod 2) // Sᵀ = S ∧ S.diag = 0} ∧
+    Function.Surjective (fun S : {S : Matrix (Fin g) (Fin g) (ZMod 2) // Sᵀ = S} => S.1.diag) := by
   sorry
 
-theorem sqisignhd_4d_kframe_union_thresholds :
-    Nat.choose 9 5 = 126 ∧
-    126 < 128 ∧
-    Nat.choose 10 5 = 252 ∧
-    128 < 252 ∧
-    Nat.choose 21 5 = 20349 := by
+theorem partial_hadamard_involution_commute {g : ℕ} {R : Type*} [CommRing R]
+    (j k : Fin g) (v : (Fin g → Bool) → R) :
+    partialHadamard k (partialHadamard k v) = (fun x => (2 : R) * v x) ∧
+    partialHadamard j (partialHadamard k v) = partialHadamard k (partialHadamard j v) := by
   sorry
 
 end SQIsignMasking

@@ -8,29 +8,29 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Bridge 10: Diagonal `Sp_4(F_2)` Molien+Syzygy Double-Collapse & Multiplication-Free `K=6` SQIsign2D Masking
+# Diagonal `Sp_4(F_2)` Molien+Syzygy Collapse & Genus-2 Partial-Hadamard Dimension Counts
 
-Proves the sharp cryptanalytic boundary for `Sp_4(F_2)` frame randomization in SQIsign2D:
+Formalizes the algebraic identities and combinatorial monomial dimension counts for genus-2
+`Sp_4(F_2)` frame transformations:
 
-1. **Diagonal Subgroup Trap (`<D_1, D_2, D_3>`, `K = 8` frames):**
+1. **Diagonal Subgroup Action (`<D_1, D_2, D_3>`, `K = 8` frames):**
    The multiplication-free diagonal `Sp_4(F_2)` generators `D_1 = diag(1,1,i,i)`,
    `D_2 = diag(1,i,1,i)`, `D_3 = diag(1,1,1,-1)` act on `(P_0, P_1, P_2, P_3, P_4)`
    exclusively by abelian sign flips `V_4 × Z_2`.
-   Therefore their 8-frame union polynomial `U_{diag,8}` is `V_4 × Z_2`-invariant,
-   collapsing from naive `C(12, 4) = 495` monomials down to `70 + 15 = 85` Molien monomials.
+   Their 8-frame union polynomial `U_{diag,8}` is `V_4 × Z_2`-invariant, collapsing the
+   degree-8 monomial count from `C(12, 4) = 495` down to `70 + 15 = 85`.
 
-2. **Universal `P^3` Degree-4 Syzygy `S_4(P_0..P_4) = 0` (Double Collapse `85 → 69`):**
-   Every point `(x, y, z, t) ∈ R⁴` (no Kummer hypothesis!) satisfies the exact 9-term
+2. **Universal `P^3` Degree-4 Syzygy `S_4(P_0..P_4) = 0` (`85 → 69`):**
+   Every point `(x, y, z, t) ∈ R⁴` (with no Kummer hypothesis) satisfies the exact 9-term
    universal identity
      `16 P_4⁴ - 4(P_1² + P_2² + P_3²) P_4² + (P_1² P_2² + P_1² P_3² + P_2² P_3²) - P_0 P_1 P_2 P_3 + P_0² P_4² = 0`.
    Modding out the `16` degree-8 `V_4 × Z_2`-invariant multiples of `S_4` reduces the
-   effective attack dimension from `85` down to `69` — breaking all 8 diagonal frames
-   in **68 unlabeled points** (barely half of the 128 points in `theta_DBL_iter`!).
+   monomial count from `85` down to `69 < 128`.
 
-3. **Multiplication-Free Non-Abelian `K = 6` Escape (`{I_4, H_4, H_x, H_y, D_1 H_4, D_2 H_4}`):**
+3. **Multiplication-Free Partial-Hadamard Involutions and `K = 6` Monomial Counts:**
    Partial Hadamards `H_x, H_y` satisfy multiplication-free involutions `H_x² = 2I`,
-   `H_y² = 2I`, escaping the abelian Molien collapse with Hilbert quotient dimension
-   `C(10, 4) - C(6, 4) = 195 > 128` (and `1,036` sign-blind degree-12 monomials).
+   `H_y² = 2I`, and the Hilbert-quotient monomial count modulo `S_4` is
+   `C(10, 4) - C(6, 4) = 195 > 128` (with `1,036` even-`P_4` degree-12 monomials).
 -/
 
 namespace PQCATG.SQIsignSp4Masking
@@ -53,7 +53,7 @@ def unionDiag8 {R : Type*} [CommRing R] (F G H E P0 P1 P2 P3 P4 : R) : R :=
   ((P0 + F * P1 - G * P2 + H * P3) ^ 2 - E ^ 2 * P4 ^ 2) *
   ((P0 - F * P1 + G * P2 + H * P3) ^ 2 - E ^ 2 * P4 ^ 2)
 
-/-- **Theorem 10.1 (Diagonal `Sp_4(F_2)` Generators Act Exclusively by Sign Flips on `P_0..P_4`):**
+/-- **Diagonal `Sp_4(F_2)` Generators Act by Sign Flips on `P_0..P_4`:**
 For any commutative ring `R` with `iu² = -1`:
 - `D_1 = diag(1, 1, iu, iu)` sends `(P_0, P_1, P_2, P_3, P_4) ↦ (P_0, -P_1, -P_2, P_3, -P_4)`,
 - `D_2 = diag(1, iu, 1, iu)` sends `(P_0, P_1, P_2, P_3, P_4) ↦ (P_0, -P_1, P_2, -P_3, -P_4)`,
@@ -115,7 +115,7 @@ theorem diag_sp4_kummer_action_sign_flips
   · ring
   · ring
 
-/-- **Theorem 10.2 (Molien `V_4 × Z_2` Invariance of `U_{diag,8}`):**
+/-- **Molien `V_4 × Z_2` Invariance of `U_{diag,8}`:**
 The 8-frame diagonal union polynomial `unionDiag8` is strictly invariant under all
 three sign-flip generators of `V_4 × Z_2` acting on `(P_1, P_2, P_3, P_4)`, forcing
 every nonzero monomial to satisfy `e_1 ≡ e_2 ≡ e_3 (mod 2)` and `e_4 ≡ 0 (mod 2)`. -/
@@ -142,7 +142,7 @@ theorem diag_sp4_8frame_molien_symmetry
     rw [h0, h1, h2, h3]; ring
   · ring
 
-/-- **Theorem 10.3 (8-Frame Diagonal `Sp_4(F_2)` Union Annihilation):**
+/-- **8-Frame Diagonal `Sp_4(F_2)` Union Annihilation:**
 If `(P_0, P_1, P_2, P_3, P_4)` satisfies the Kummer equation in *any* of the 8 diagonal
 frames `⟨D_1, D_2, D_3⟩` (regardless of sign flips `±P_4` from `(±1)⁴` masking), then
 `unionDiag8` vanishes identically. -/
@@ -208,7 +208,7 @@ theorem diag_sp4_8frame_union_vanishes
       linear_combination this
     rw [hz]; ring
 
-/-- **Theorem 10.4 (Universal Degree-4 `P^3` Syzygy `S_4(P_0..P_4) = 0`):**
+/-- **Universal Degree-4 `P^3` Syzygy `S_4(P_0..P_4) = 0`:**
 Over ANY commutative ring `R` and for EVERY `(x, y, z, t) ∈ R⁴` (no Kummer hypothesis!),
 the five quartic generators `(P_0, P_1, P_2, P_3, P_4)` satisfy the exact 9-term universal
 degree-4 syzygy:
@@ -228,12 +228,12 @@ theorem universal_p3_kummer_syzygy_S4
   dsimp only [kP0, kP1, kP2, kP3, kP4]
   ring
 
-/-- **Theorem 10.5 (Double Collapse `495 → 85 → 69 < 128` of 8-Frame Diagonal `Sp_4(F_2)`):**
-Certifies the exact two-stage dimensional collapse of the 8-frame diagonal subgroup:
-- Generic `Sym^8(F^5)` dimension = `C(12, 4) = 495 > 128` (looks safe naively!),
+/-- **Combinatorial Double Collapse `495 → 85 → 69 < 128` of 8-Frame Diagonal `Sp_4(F_2)`:**
+Exact binomial dimension counts for the two-stage reduction of the 8-frame diagonal subgroup:
+- Ambient `Sym^8(F^5)` dimension = `C(12, 4) = 495 > 128`,
 - Molien `V_4 × Z_2`-invariant dimension = `C(8, 4) + C(6, 2) = 70 + 15 = 85 < 128`,
 - Universal `S_4`-syzygy multiples in degree 8 = `C(6, 4) + 1 = 16`,
-- Exact reduced quotient dimension on `P^3` = `85 - 16 = 69`, broken in **68 points < 128**. -/
+- Reduced quotient dimension on `P^3` = `85 - 16 = 69`, with `68 < 69 < 128`. -/
 theorem diag_sp4_double_collapse_69_lt_128 :
     Nat.choose 12 4 = 495 ∧
     Nat.choose 8 4 + Nat.choose 6 2 = 85 ∧
@@ -250,13 +250,11 @@ def partialHx {R : Type*} [CommRing R] (x y z t : R) : R × R × R × R :=
 def partialHy {R : Type*} [CommRing R] (x y z t : R) : R × R × R × R :=
   (x + y, x - y, z + t, z - t)
 
-/-- **Theorem 10.6 (Multiplication-Free Involutions & Non-Abelian `K = 6` Safety Modulo `S_4`):**
-1. Both partial Hadamards `H_x, H_y` are exact multiplication-free involutions up to scalar `2`
-   (projectively trivial on `P^3`),
-2. The 6 non-abelian frames `{I_4, H_4, H_x, H_y, D_1 H_4, D_2 H_4}` have Hilbert-quotient
-   dimension `C(10, 4) - C(6, 4) = 195 > 128` modulo `S_4`, and sign-blind degree-12
-   dimension `1,036` (`8.1×` above `128`). -/
-theorem hadamard_partial_involution_and_6frame_safe
+/-- **Multiplication-Free Involutions & `K = 6` Monomial Dimension Counts Modulo `S_4`:**
+1. Both partial Hadamards `H_x, H_y` are exact multiplication-free involutions up to scalar `2`,
+2. The degree-6 Hilbert-quotient monomial count modulo `S_4` is `C(10, 4) - C(6, 4) = 195 > 128`,
+   and the even-`P_4` degree-12 ambient monomial count is `1,036`. -/
+theorem hadamard_partial_involution_and_6frame_dim
     {R : Type*} [CommRing R] (x y z t : R) :
     (let (a, b, c, d) := partialHx x y z t; partialHx a b c d = (2 * x, 2 * y, 2 * z, 2 * t)) ∧
     (let (a, b, c, d) := partialHy x y z t; partialHy a b c d = (2 * x, 2 * y, 2 * z, 2 * t)) ∧

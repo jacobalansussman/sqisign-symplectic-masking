@@ -1,4 +1,4 @@
-"""Target 1 Probe: Higher-Dimensional Isogeny Crypto — Blind Kummer (2,2)-Isogeny Recovery
+"""Blind Genus-2 Kummer (2,2)-Isogeny Dual Theta-Null Recovery
 & Rank-4 Quaternion Maximal-Order Covering Geometry (SQIsign / FESTA / Poké).
 
 Tests two concrete directions:
@@ -277,7 +277,7 @@ def exact_quaternion_covering_ratio(order_type, B):
 
 def main():
     print("=" * 90)
-    print("TARGET 1 PROBE: Blind Genus-2 Kummer (2,2)-Isogeny Recovery & SQIsign Quaternion Lattices")
+    print("Blind Genus-2 Kummer (2,2)-Isogeny Recovery & SQIsign Quaternion Lattices")
     print("=" * 90)
 
     rng = random.Random(20261222)
@@ -352,7 +352,7 @@ def main():
         assert abs(rVH - 1.0 / math.sqrt(2.0)) < 1e-12
     print("\n  CONFIRMED: Hurwitz maximal order O_Hur (D_4, SQIsign base curve E_0) achieves")
     print("  EXACT 50.0% raw-norm (2k^2 vs 4k^2) and 29.3% volume-normalized (1/sqrt(2) vs 1.0) gain!")
-    print("\nTARGET 1 PROBE PASSED.")
+    print("\nBLIND KUMMER DUALITY RECOVERY EXPERIMENT PASSED.")
 
 
 if __name__ == "__main__":

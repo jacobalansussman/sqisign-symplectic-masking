@@ -2,9 +2,9 @@
 # Palomar v0.4 submission metadata (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
 version: "v0.4"
 project:
-  name: "Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Zero-Multiplication Sp_{2g}(F_2) Shields"
+  name: "Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Multiplication-Free Sp_{2g}(F_2) Partial-Hadamard Transformations"
   description: >-
-    A zero-sorry, zero-custom-axiom Lean 4 formalization of algebraic Kummer-surface recovery, diagonal symplectic frame collapse, and zero-multiplication Sp_{2g}(F_2) masking countermeasures for genus-2 SQIsign2D and 4D SQIsignHD theta-coordinate implementations: (1) exact Hadamard duality and O(1) closed-form dual theta-null square recovery from blind Kummer invariants (F, G, H) over arbitrary fields of characteristic != 2, plus Gaudry's exact E-identity over arbitrary commutative rings; (2) full V_4 x {+-1}^4 x K* invariance and exact Hadamard frame-covariance involution; (3) the universal degree-4 P^3 Kummer syzygy S_4 and exact two-stage dimensional collapse 495 -> 85 -> 69 < 128 of 8-frame diagonal Sp_4(F_2) masking; and (4) 64x collapse (1,024 -> 16) of diagonal Sp_8(F_2) in 4D SQIsignHD together with commuting multiplication-free partial-Hadamard involutions H_0, H_1, H_2, H_3.
+    A zero-sorry, zero-custom-axiom Lean 4 formalization of algebraic Kummer-surface identities, general-dimension Sp_{2g}(F_2) symplectic shear collapse, and multiplication-free partial-Hadamard operators arising in genus-2 SQIsign2D and 4D SQIsignHD level-2 theta arithmetic: (1) exact Hadamard duality and closed-form dual theta-null square recovery from (F, G, H) over arbitrary fields of characteristic != 2, plus Gaudry's exact E-dual identity over arbitrary commutative rings; (2) full V_4 x {+-1}^4 x K* invariance and exact Hadamard frame-covariance involution; (3) the universal 9-term degree-4 P^3 Kummer syzygy S_4 and diagonal Sp_4(F_2) Molien invariance; (4) for arbitrary dimension g, exact characterization of upper-triangular symplectic shears [[I_g, S], [0, I_g]] in Sp_{2g}(F_2) iff S^T = S, exact cardinalities 2^(g(g+1)/2) = 2^g * 2^(g(g-1)/2) with surjective diagonal projection onto F_2^g; and (5) for arbitrary dimension g and commutative ring R, exact projective involution H_k^2 = 2*id and pairwise commutativity H_j o H_k = H_k o H_j of multiplication-free single-axis partial-Hadamard operators.
   authors: ["Jacob Sussman"]
   responsible_maintainers: ["Jacob Sussman"]
   license: "Apache-2.0"
@@ -25,21 +25,21 @@ sources:
     type: paper
     relationship: background
     location: "2D and 4D level-2 theta-coordinate doubling and isogeny evaluation"
-    note: "Motivates the symplectic masking analysis in dimensions g = 2 and g = 4."
-  - title: "Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Zero-Multiplication Sp_{2g}(F_2) Shields"
+    note: "Motivates the symplectic frame-transformation analysis in dimensions g = 2 and g = 4."
+  - title: "Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Multiplication-Free Sp_{2g}(F_2) Partial-Hadamard Transformations"
     authors: ["Jacob Sussman"]
-    id: "hexagon:2612.06902v1"
+    id: "hexagon:2612.06902v2"
     type: paper
     relationship: formalizes
     location: "https://hexagonmath.org/abs/2612.06902"
-    note: "Companion manuscript formally verified by this standalone Lean 4 package."
+    note: "Companion manuscript (v2) whose algebraic and combinatorial theorems are formally verified by this standalone Lean 4 package."
 related_formalizations:
   - id: "https://prove2.me/theorems/b5306148-8ff9-5b17-a0d7-621fd0f077bc"
     relationship: other
     note: "Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
 status:
   scope: >-
-    All algebraic identities (Hadamard duality, closed-form dual theta-null recovery, Gaudry E-identity, universal P^3 degree-4 syzygy S_4, Hadamard frame covariance, and 2D/4D partial-Hadamard involutions and commutativity) are proved universally over arbitrary fields of characteristic != 2 or arbitrary commutative rings R, with zero custom definitions in the Challenge theorems. Monomial dimension thresholds (495 -> 85 -> 69 < 128 and 126 < 128 < 252) are exact combinatorial binomial identities. Constant-time C99 benchmarks and finite-field linear-algebra attack scripts live in the companion repository.
+    Formalizes 22 algebraic and combinatorial theorems across 5 Lean 4 library modules: Hadamard duality, closed-form dual theta-null recovery, Gaudry E-dual identity, V_4 x {+-1}^4 x K* invariance, Hadamard frame covariance, diagonal Sp_4(F_2) Molien invariance, the universal P^3 degree-4 syzygy S_4, general-dimension g Sp_{2g}(F_2) unipotent shear characterization and diagonal collapse (2^(g(g+1)/2) = 2^g * 2^(g(g-1)/2) with surjective diagonal map), general-dimension g commuting multiplication-free partial-Hadamard involutions over arbitrary commutative rings R, and supporting combinatorial dimension/cost identities. Does NOT formalize side-channel security interpretations, power/EM leakage models, finite-field linear-algebra scripts, or C99 execution-time measurements.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -51,55 +51,57 @@ automation:
       tool_setup: "Lean v4.37.1 formalization, Palomar Challenge/Comparator packaging, strict -DautoImplicit=false -DwarningAsError=true checks, and fresh leanchecker replay on Linux."
   notes: >-
     Initiated, directed, and reviewed by Jacob Sussman with Gemini (Antigravity CLI).
-    Verified on Lean v4.37.1 / Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf with zero sorry (outside Challenge.lean),
-    zero custom axioms, #print axioms subset of [propext, Classical.choice, Quot.sound],
-    and fresh kernel replay via leanchecker --verbose --fresh Compare.
+    Verified on Lean v4.37.1 / Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf via scripts/verify.sh:
+    zero sorry (outside Challenge.lean), zero custom axioms, #print axioms in Compare.lean subset of
+    [propext, Classical.choice, Quot.sound], exact structural Expr equality between Challenge and
+    SQIsignMasking via Lean.importModules, and fresh kernel replay via leanchecker --verbose --fresh Compare.
 fidelity:
   divergences: >-
-    None on the algebraic and combinatorial theorems. The formalization certifies the algebraic identities, involutions, syzygies, and Hilbert-quotient dimension counts; concrete C99 cycle counts and Welch t-test constant-time audits are empirical companion artifacts.
+    None on the algebraic and combinatorial theorems listed in the alignment table. The formalization certifies ONLY the algebraic identities, group-theoretic shear and cardinality theorems, partial-Hadamard operator laws, syzygies, and combinatorial counts; side-channel security interpretations, finite-field attack scripts, and C99 execution-time measurements are outside the formalization scope.
 review:
   status: agent-reviewed
   reviewers: ["Gemini"]
   notes: >-
-    Automated statement fidelity, zero-cheat scan, strict compiler check
-    (-DautoImplicit=false -DwarningAsError=true), axiom audit, and fresh leanchecker replay
-    performed by Gemini (Antigravity CLI) under Jacob Sussman's direction.
+    Automated statement fidelity, exact Challenge-vs-SQIsignMasking structural Expr comparison in
+    scripts/verify.sh, zero-cheat scan, strict compiler check (-DautoImplicit=false -DwarningAsError=true),
+    axiom audit (Compare.lean), and fresh leanchecker replay performed by Gemini (Antigravity CLI) under
+    Jacob Sussman's direction.
 alignment:
   namespace: SQIsignMasking
   statements:
-    - source: "Companion manuscript — kummer_hadamard_duality_exact"
+    - source: "Companion manuscript — Theorem 2.3(1) (Hadamard duality)"
       lean: SQIsignMasking.kummer_hadamard_duality_exact
       module: SQIsignMasking
       status: proved
       note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — blind_kummer_recovers_dual_theta_null_sq"
+    - source: "Companion manuscript — Theorem 2.3(2) (O(1) dual theta-null recovery)"
       lean: SQIsignMasking.blind_kummer_recovers_dual_theta_null_sq
       module: SQIsignMasking
       status: proved
       note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — gaudry_kummer_E_dual_identity"
+    - source: "Companion manuscript — Proposition 2.4 (Gaudry exact E-dual identity)"
       lean: SQIsignMasking.gaudry_kummer_E_dual_identity
       module: SQIsignMasking
       status: proved
       note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — universal_p3_kummer_syzygy_S4_inline"
+    - source: "Companion manuscript — Theorem 3.3 (Universal degree-4 P^3 Kummer syzygy S_4)"
       lean: SQIsignMasking.universal_p3_kummer_syzygy_S4_inline
       module: SQIsignMasking
       status: proved
       note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — diag_sp4_double_collapse_69_lt_128"
-      lean: SQIsignMasking.diag_sp4_double_collapse_69_lt_128
+    - source: "Companion manuscript — Theorem 4.1(1) (Unipotent symplectic shear characterization)"
+      lean: SQIsignMasking.symplectic_shear_iff_symmetric
       module: SQIsignMasking
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — sp8_diag_order_1024_collapses_to_16"
-      lean: SQIsignMasking.sp8_diag_order_1024_collapses_to_16
+      note: "General dimension g over ZMod 2 using Mathlib Matrix.fromBlocks; verified against Challenge.lean."
+    - source: "Companion manuscript — Theorem 4.1(2) (General-dimension diagonal collapse)"
+      lean: SQIsignMasking.symplectic_shear_diag_collapse
       module: SQIsignMasking
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — sqisignhd_4d_kframe_union_thresholds"
-      lean: SQIsignMasking.sqisignhd_4d_kframe_union_thresholds
+      note: "General dimension g: exact cardinalities 2^(g(g+1)/2) = 2^g * 2^(g(g-1)/2) and surjectivity of diag; verified against Challenge.lean."
+    - source: "Companion manuscript — Theorem 4.3(1)-(2) (General-dimension partial-Hadamard involution and commutativity)"
+      lean: SQIsignMasking.partial_hadamard_involution_commute
       module: SQIsignMasking
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+      note: "General dimension g over arbitrary CommRing R; verified against Challenge.lean."
 acknowledgements: "Lean and Mathlib contributors."

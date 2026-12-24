@@ -1,15 +1,15 @@
-"""Front 2 Experiment: SQIsign2D / FESTA Kummer-Surface Blinding Audit & Symplectic Defense Verification.
+"""SQIsign2D / FESTA Kummer-Surface Blinding Audit & Hadamard Frame-Covariance Check.
 
-Audits the exact algebraic boundary between:
-  - BROKEN blinding (Vulnerable to Target 1A O(1) Blind Kummer Recovery):
+Audits the single-surface degree-4/8 blind linearization rank for:
+  - Single-surface collapse (recoverable via O(1) Blind Kummer Recovery):
       1. Projective scaling (lambda * P), arbitrary coordinate sign flips (+-1)^4, and V_4 permutations,
-      2. A STATIC outer symplectic transform M in Sp_4(F_2) (e.g. Hadamard H_4) reused across >= 10 points!
-  - PROVABLY EFFECTIVE blinding (SQIsign2D `RandomizedProduct`-style per-call symplectic frame switching):
-      3. Per-point fresh random frame selection from {I_4, H_4} subset Sp_4(F_2) (or full Sp_4(F_2) orbit),
+      2. A STATIC outer symplectic transform M in Sp_4(F_2) (e.g. Hadamard H_4) reused across >= 10 points.
+  - Destruction of the single-surface quartic kernel (note: 2-frame union still collapses in 14/45 pts;
+    see sp4_2frame_union_break.py):
+      3. Per-point random frame selection from {I_4, H_4} subset Sp_4(F_2),
          which mixes primal Kummer K_{a,b,c,d} and dual Kummer K_{A,B,C,D} points so the 10-variable
-         quartic linearization kernel collapses from 1 to 0!
-      4. Exact self-dual locus check: when (a^2:b^2:c^2:d^2) == (A^2:B^2:C^2:D^2), H_4 fixes K;
-         for generic surfaces, the primal and dual quartic vectors (1, F, G, H, E) are linearly independent!
+         single-surface quartic linearization kernel drops from 1 to 0.
+      4. Generic non-self-dual check: primal and dual quartic vectors (1, F, G, H, E) are distinct.
 """
 
 import random
@@ -197,7 +197,7 @@ def kummer_constants_from_primal_null(a, b, c, d, p):
 
 def main():
     print("=" * 96)
-    print("FRONT 2 EXPERIMENT: SQIsign2D / FESTA Kummer Blinding Audit & Symplectic Sp_4(F_2) Defense")
+    print("SQIsign2D / FESTA Kummer Blinding Audit & Static Hadamard Frame Covariance")
     print("=" * 96)
     p = 1019  # 1019 = 3 mod 4
     rng = random.Random(202602)
@@ -239,12 +239,12 @@ def main():
         rk_m3 = gf_rank(rows_m3, p)
 
         print(f"\n  Trial {trial}: primal (F,G,H)={consts_primal[:3]} != Hadamard-frame (F~,G~,H~)={consts_had[:3]}")
-        print(f"    Model 1 (V4 x +-1 x K^x blinding, 15 pts):         rk = {rk_m1:2d}/11 (ker = {11-rk_m1}) -> {'BROKEN (O(1) recovery!)' if rk_m1 == 10 else 'SAFE'}")
-        print(f"    Model 2 (STATIC Hadamard H_4 + V4/+-1, 15 pts):    rk = {rk_m2:2d}/11 (ker = {11-rk_m2}) -> {'BROKEN (recovers dual frame!)' if rk_m2 == 10 else 'SAFE'}")
-        print(f"    Model 3 (PER-CALL random {{I_4, H_4}} in Sp_4(F_2)): rk = {rk_m3:2d}/11 (ker = {11-rk_m3}) -> {'DEFENDED (kernel destroyed!)' if rk_m3 == 11 else 'VULNERABLE'}")
+        print(f"    Model 1 (V4 x +-1 x K^x blinding, 15 pts):         rk = {rk_m1:2d}/11 (ker = {11-rk_m1}) -> {'BROKEN (O(1) recovery!)' if rk_m1 == 10 else 'NO 1D KERNEL'}")
+        print(f"    Model 2 (STATIC Hadamard H_4 + V4/+-1, 15 pts):    rk = {rk_m2:2d}/11 (ker = {11-rk_m2}) -> {'BROKEN (recovers dual frame!)' if rk_m2 == 10 else 'NO 1D KERNEL'}")
+        print(f"    Model 3 (PER-CALL random {{I_4, H_4}} in Sp_4(F_2)): rk = {rk_m3:2d}/11 (ker = {11-rk_m3}) -> {'SINGLE-SURFACE KERNEL DESTROYED' if rk_m3 == 11 else 'STILL HAS KERNEL'}")
         assert rk_m1 == 10 and rk_m2 == 10 and rk_m3 == 11
 
-    print("\nFRONT 2 EXPERIMENT PASSED (3/3 TRIALS EXACT).")
+    print("\nHADAMARD FRAME AUDIT PASSED (3/3 TRIALS EXACT).")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
-"""Bridge 14 Experiment (ECC Track 4): Higher-Dimensional Abelian Varieties (g = 1, 2, 3, 4)
-& Exponential 2^C(g,2) Collapse of Diagonal Sp_{2g}(F_2) Theta Masking.
+"""Higher-Dimensional Abelian Varieties (g = 1, 2, 3, 4) & Exponential 2^C(g,2)
+Diagonal Collapse of Unipotent Sp_{2g}(F_2) Shears on Squared Theta Coordinates.
 
-Generalizes Bridge 10 (genus-2 Kummer surfaces, 4 theta coordinates) to arbitrary
+Generalizes the genus-2 diagonal collapse (4 theta coordinates) to arbitrary
 dimension g >= 1 abelian varieties (2^g level-2 theta coordinates, symplectic group
 Sp_{2g}(F_2), covering elliptic curves g=1, SQIsign2D g=2, genus-3 hyperelliptic g=3,
 and dimension-4 (2,2,2,2)-isogenies / SQIsignHD / PEGASIS g=4):
@@ -93,7 +93,7 @@ def verify_partial_hadamards_dim_g(g):
 
 def main():
     print("=" * 78)
-    print("BRIDGE 14: HIGHER-DIM ABELIAN THETA (g=1..4) EXPONENTIAL DIAGONAL COLLAPSE")
+    print("HIGHER-DIM ABELIAN THETA (g=1..4) EXPONENTIAL DIAGONAL COLLAPSE")
     print("=" * 78)
 
     print("\n[1] Exhaustive Enumeration of Diagonal Sp_{2g}(F_2) Subgroup Action on theta_a & theta_a^2:")
@@ -114,7 +114,7 @@ def main():
         verify_partial_hadamards_dim_g(g)
         print(f"  g = {g}: all {g} partial Hadamards H_0..H_{g-1} verified exact involution H^2 = 2*I (0 F_{{p^2}} mults, {1<<(g-1)} butterflies)!")
 
-    print("\nALL BRIDGE 14 ASSERTIONS PASSED!")
+    print("\nALL HIGHER-DIM DIAGONAL COLLAPSE ASSERTIONS PASSED!")
 
 
 if __name__ == "__main__":

@@ -4,11 +4,11 @@ public import SQIsignMasking.BlindKummerIsogeny
 public import SQIsignMasking.KummerSymplecticDefense
 public import SQIsignMasking.SQIsignSp4Masking
 public import SQIsignMasking.SQIsignHD4DMasking
+public import SQIsignMasking.SymplecticShearCollapse
 
 @[expose] public section
 
 namespace SQIsignMasking
-
 
 theorem kummer_hadamard_duality_exact {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     (s0 s1 s2 s3 : K)
@@ -64,29 +64,6 @@ theorem universal_p3_kummer_syzygy_S4_inline {R : Type*} [CommRing R] (x y z t :
       - P0 * P1 * P2 * P3
       + P0 ^ 2 * P4 ^ 2 = 0 :=
   PQCATG.SQIsignSp4Masking.universal_p3_kummer_syzygy_S4 x y z t
-
-theorem diag_sp4_double_collapse_69_lt_128 :
-    Nat.choose 12 4 = 495 ∧
-    Nat.choose 8 4 + Nat.choose 6 2 = 85 ∧
-    Nat.choose 6 4 + 1 = 16 ∧
-    (Nat.choose 8 4 + Nat.choose 6 2) - (Nat.choose 6 4 + 1) = 69 ∧
-    68 < 69 ∧ 69 < 128 ∧ 128 < Nat.choose 12 4 :=
-  PQCATG.SQIsignSp4Masking.diag_sp4_double_collapse_69_lt_128
-
-theorem sp8_diag_order_1024_collapses_to_16 :
-    2 ^ (4 * 5 / 2) = 1024 ∧
-    2 ^ 4 = 16 ∧
-    2 ^ (4 * 3 / 2) = 64 ∧
-    1024 = 16 * 64 :=
-  PQCATG.SQIsignHD4DMasking.sp8_diag_order_1024_collapses_to_16
-
-theorem sqisignhd_4d_kframe_union_thresholds :
-    Nat.choose 9 5 = 126 ∧
-    126 < 128 ∧
-    Nat.choose 10 5 = 252 ∧
-    128 < 252 ∧
-    Nat.choose 21 5 = 20349 :=
-  PQCATG.SQIsignHD4DMasking.sqisignhd_4d_kframe_union_thresholds
 
 end SQIsignMasking
 
